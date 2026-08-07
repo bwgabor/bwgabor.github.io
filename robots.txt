@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://bwgabor.github.io/sitemap.xml

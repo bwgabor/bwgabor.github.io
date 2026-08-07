@@ -40,7 +40,7 @@ A repository tisztán a forráskódot tárolja. A main branchre történő push 
 | Tartalomforrás | Markdown | Frontmatter-alapú adatkezelés, fókuszált és gyors tartalomvitel. |
 | Stílus | SCSS (partial-alapú) | Logikailag elkülönített fájlok (`_variables.scss`, `_layout.scss`), amelyeket a build egyetlen CSS fájlba fordít. |
 | CI/CD | GitHub Actions | Teljesen automatizált build és deploy folyamat. |
-| Hosting | GitHub Pages | Költséghatékony, karbantartásmentes statikus felület a `gh-pages` branchről publikálva. |
+| Hosting | GitHub Pages | Költséghatékony, karbantartásmentes statikus felület, GitHub Actions workflow-ból publikálva. |
 
 {.table .my-4}
 

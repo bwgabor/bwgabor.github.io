@@ -1,6 +1,6 @@
 ---
-title: Docker CI/CD Demo - Reprodukálható CI/CD környezet Vagrant és Docker alapon
-description: "Teljesen reprodukálható, Vagrant-alapú CI/CD demókörnyezet: öt konténer (Gitea, Jenkins, Docker Registry, Nginx Proxy Manager, Portainer), push-triggered Jenkins pipeline, és egy egyszerű nginx demo alkalmazás, amelyet a pipeline automatikusan buildel, registrybe pusholja, majd újraindít. A <code>vagrant up</code> egyetlen paranccsal felépíti a VM-et és elindítja mind az öt konténert; az ezt követő egyszeri beállítás (Gitea admin user és repó, Jenkins pluginek és webhook, registry auth) után viszont már minden git push automatikusan végigfuttatja a pipeline-t a futó konténerig."
+title: Docker CI/CD Demo - Reprodukálható lokális CI/CD környezet Vagrant és Docker alapon
+description: "Ez a projekt egy teljes CI/CD pipeline saját infrastruktúrán – <code>vagrant up</code>-tól az automatikus deployig. Öt konténer (Gitea, Jenkins, Docker Registry, Nginx Proxy Manager, Portainer) alkotja a stacket; az egyszeri beállítás után minden git push automatikusan végigviszi a buildet a futó alkalmazásig"
 short_description: "Teljesen reprodukálható CI/CD demókörnyezet Vagrant és Docker alapon: 5 konténer, push-triggered Jenkins pipeline, walking skeleton szemlélettel felépítve."
 draft: false
 date: 2026-08-06
@@ -18,7 +18,7 @@ icon: box-seam
 
 ## Miért csináltam {.section-title .my-4}
 
-Rendszermérnökként dolgozom, és most a DevOps és felhő alapú rendszerek irányába bővítem a tudásomat. Ez a projekt egy DevOps kurzuson tanultak gyakorlati, kézzelfogható alkalmazása volt: nem elég elméletben érteni a CI/CD folyamatokat, meg is akartam építeni egyet a nulláról, minden hibával és javítással együtt, amivel egy éles projektben is találkoznék. Hosszabb távon ez a fajta gyakorlati tapasztalat - és maga a projekt, mint portfólió-elem - a karrierváltást és az álláskeresést szolgálja.
+Rendszermérnökként a DevOps és a felhőalapú technológiák felé bővítem a tudásomat. Ez a projekt egy DevOps kurzus elméleti anyagának gyakorlati megvalósítása. A célom egy olyan teljes, nulláról felépített CI/CD pipeline létrehozása volt, amely modellezi az éles környezetek valós kihívásait. Ez a tapasztalat – és maga a portfólióelem – fontos mérföldkő a szakmai fejlődésemben.
 
 ## Mit építettem {.section-title .my-4}
 
@@ -39,53 +39,52 @@ A rendszer öt konténerből áll, amelyeket a Vagrant VM egyetlen provisioning 
 
 {.img-thumbnail .table .my-4}
 
-Ez a szétválasztás modellezi, hogy a valóságban is külön él az infrastruktúra és az alkalmazás kódja - így a demo pipeline is valós forgatókönyvet tesztel, nem csak egy monolitikus repót.
+Ez a szétválasztás modellezi az infrastruktúra és az alkalmazáskód valós, egymástól független életciklusát, így a pipeline egy monolitikus repó helyett éles forgatókönyvet tesztel.
 
-<!-- SCREENSHOT PLACEHOLDER: architektúra-ábra a konténerekről, hálózatról, portokról -->
-![PLACEHOLDER: architektúra-ábra](/assets/img/docker-cicd-demo/architecture-diagram.svg){.img-thumbnail}
+![Architektúra-ábra](/assets/img/docker-cicd-demo/architecture-diagram.svg){.img-thumbnail}
 
 
 ## Hogyan dolgoztam {.section-title .my-4}
 
-Walking skeleton szemlélettel építettem fel a projektet: először egy minimális, de végponttól végpontig működő vázat hoztam létre (VM fut, Docker települ), majd erre rétegenként húztam fel a funkcionalitást:
+A projektet „walking skeleton” szemlélettel építettem fel: először egy minimális, de végponttól végpontig működő vázat hoztam létre (VM fut, Docker telepítve), majd erre rétegenként húztam fel a funkcionalitást:
 
-1. **Réteg 0 - Előkészítés**: a meglévő, félig kész repó átvizsgálása, döntési log arról, mi marad, mi módosul, mi törlődik
-2. **Réteg 1 - Alap infrastruktúra**: Vagrantfile, idempotens provisioning script, egyedi Jenkins image, mind az öt konténer docker-compose-ban
-3. **Réteg 2 - Gitea & Jenkins réteg**: Gitea inicializálás, Jenkins plugin-ek és Gitea webhook bekötése, Nginx Proxy Manager és Portainer beállítása
-4. **Réteg 3 - App & Pipeline réteg**: a demo alkalmazás fájljai, Jenkinsfile (build → push → deploy)
-5. **Réteg 4 - Validáció**: teljes end-to-end teszt, valódi Gitea push-tól a futó app konténerig
-6. **Réteg 5 - Dokumentáció & lezárás**: README, reprodukciós útmutató, architektúra-dokumentáció
+1. **Alap infrastruktúra**: Vagrantfile, idempotens provisioning script, egyedi Jenkins image, mind az öt konténer elindítása docker-compose-zal
+2. **Gitea & Jenkins réteg**: Gitea inicializálás, Jenkins pluginek telepítése, webhook bekötése, valamint az Nginx Proxy Manager és a Portainer beállítása
+3. **App & Pipeline réteg**: a demo alkalmazás fájljainak feltöltése és a Jenkinsfile (build → push → deploy) kialakítása
+4. **Validáció**: teljes end-to-end tesztelés egy valódi Gitea push-tól a futó konténerig
+5. **Dokumentáció & lezárás**: README, reprodukciós útmutató és architektúra-dokumentáció elkészítése
 
-Ez a megközelítés azért volt hasznos, mert minden réteg után volt egy működő, tesztelhető állapot - a hibák így korán, kis darabokban jelentkeztek, nem egy nagy integrációs lépés végén.
+Ez a megközelítés biztosította, hogy minden réteg befejezése után egy tesztelhető állapotot kapjak. Így a hibák korán, jól izolálható formában jelentkeztek.
 
 ## Kihívások és megoldások {.section-title .my-4}
 
-**Docker socket jogosultság a Jenkins konténerben.** A Jenkinsnek hozzá kellett férnie a host Docker socketjéhez ahhoz, hogy konténeren kívül tudjon image-eket buildelni és futtatni (Docker-outside-of-Docker). Az első verzióban a Jenkins folyamat rootként futott a socket eléréséhez, ami biztonsági kockázatot jelentett. A végleges megoldásban az `entrypoint.sh` futásidőben szinkronizálja a docker group GID-jét a host socketjéhez, és a Jenkins folyamat a kevésbé jogosult `jenkins` userrel indul.
+**Docker socket jogosultság a Jenkins konténerben:** A Jenkinsnek hozzá kellett férnie a host Docker socketjéhez az image-ek építéséhez és futtatásához. Az első verzióban a Jenkins rootként futott, ami komoly biztonsági kockázat. A végleges megoldásban az `entrypoint.sh` futásidőben szinkronizálja a docker csoport GID-jét a host socketjével, így a Jenkins folyamat már a korlátozottabb jogosultságú `jenkins` felhasználóval indulhat.
 
-**A Gitea webhook nem indította el a Jenkins pipeline-t.** A Gitea alapértelmezetten blokkolta a belső Docker hálózaton belüli webhook kéréseket (`ALLOWED_HOST_LIST`), ezt explicit engedélyezéssel kellett feloldani, és környezeti változóként rögzíteni a docker-compose-ban a reprodukálhatóság miatt. Utána is előfordult, hogy a Gitea sikeresen (200 OK) kiküldte a payloadot, de a Jenkins beépített Gitea plugin triggere nem reagált rá - ezt végül a robusztusabb **Generic Webhook Trigger** pluginre váltással oldottam meg.
+**Gitea webhook problémák:** A Gitea alapértelmezetten blokkolta a belső Docker hálózaton belüli webhook kéréseket (`ALLOWED_HOST_LIST`). Ezt explicit környezeti változóval kellett engedélyezni a docker-compose fájlban. Ezt követően előfordult, hogy bár a Gitea sikeresen (200 OK) kiküldte a payloadot, a beépített Jenkins Gitea plugin nem reagált. Ezt a problémát a robusztusabb **Generic Webhook Trigger** plugin használatával hidaltam át.
 
-**Registry elérés: konténernév vs. `localhost`.** Mivel a Jenkins a host Docker socketjét mountolja, minden általa indított Docker parancs hálózati szempontból a hoszt kontextusában fut, nem a Compose belső hálózatán. Emiatt a belső `registry:5000` helyett a hostra publikált `localhost:5001` portot kellett használni a Jenkins pipeline-ban - ez nem magától értetődő, amíg meg nem érti az ember a Docker-outside-of-Docker modell hálózati következményeit.
+**Registry elérés (konténernév vs. `localhost`):** Mivel a Jenkins a host Docker socketjét mountolja, minden Docker parancs a hoszt hálózati kontextusában fut. Emiatt a Jenkins pipeline-ban a belső `registry:5000` helyett a hostra publikált `localhost:5001` portot kellett használni – ez egy tipikus hálózati sajátossága a Docker-outside-of-Docker modellnek.
 
-**Idempotens provisioning.** A cél az volt, hogy `vagrant destroy && vagrant up` mindig hiba nélkül, emberi beavatkozás nélkül állítsa vissza a teljes stacket. Ehhez minden telepítési és build lépés elé `if` guard került (pl. „csak akkor buildeld az image-et, ha még nem létezik”), így a script többször is lefuttatható ugyanazzal az eredménnyel.
+**Idempotens provisioning:** Cél volt, hogy a `vagrant destroy && vagrant up` parancsok mindig hiba és emberi beavatkozás nélkül állítsák vissza a teljes stacket. Ehhez minden telepítési és build lépés elé feltételeket (pl. „csak akkor buildeld az image-et, ha még nem létezik”) építettem be, így a script többször is lefuttatható mellékhatások nélkül.
 
-<!-- SCREENSHOT PLACEHOLDER: Jenkins pipeline zöld stage-ekkel (Checkout, Build, Push, Deploy) -->
-![PLACEHOLDER: Jenkins pipeline futása](/assets/img/docker-cicd-demo/nginx-static-site-pipeline-stages.png){.img-thumbnail}
+![Jenkins pipeline futása](/assets/img/docker-cicd-demo/nginx-static-site-pipeline-stages.png){.img-thumbnail}
 
 ## Eredmény {.section-title .my-4}
 
-A teljes folyamat végponttól végpontig validálva van: egy Gitea push automatikusan elindítja a Jenkins pipeline-t, mind a négy stage (Checkout, Build image, Push image, Deploy container) lefut, és a frissített alkalmazás azonnal elérhető a böngészőből. A dokumentáció (`README.md`, `docs/architecture.md`, `docs/platform-setup.md`, `docs/jenkins-gitea-setup.md`) lépésről lépésre leírja, hogyan lehet a környezetet nulláról reprodukálni.
+A teljes folyamat végponttól végpontig validált: egy kód push a Gitea-ba automatikusan elindítja a Jenkins pipeline-t, lefut mind a négy szakasz (Checkout, Build image, Push image, Deploy container), és a frissített alkalmazás azonnal elérhetővé válik. A projekt teljes dokumentációval rendelkezik, amely lépésről lépésre leírja a nulláról való reprodukálást:
+- `README.md` – gyors áttekintés és indítás
+- `docs/architecture.md` – rendszerfelépítés
+- `docs/platform-setup.md` – infrastruktúra-telepítés
+- `docs/jenkins-gitea-setup.md` – CI/CD integráció
 
-<!-- SCREENSHOT PLACEHOLDER: futó demo alkalmazás böngészőben -->
-![PLACEHOLDER: futó demo alkalmazás](/assets/img/docker-cicd-demo/demo-app.png){.img-thumbnail}
+![Futó demo alkalmazás](/assets/img/docker-cicd-demo/demo-app.png){.img-thumbnail}
 
-<!-- SCREENSHOT PLACEHOLDER: Portainer dashboard az 5 futó konténerrel -->
-![PLACEHOLDER: Portainer dashboard](/assets/img/docker-cicd-demo/portainer.png){.img-thumbnail}
+![Portainer dashboard](/assets/img/docker-cicd-demo/portainer.png){.img-thumbnail}
 
 ## Tanulságok {.section-title .my-4}
 
-- **A walking skeleton szemlélet valóban felgyorsítja a hibakeresést** - amikor minden réteg után volt egy működő állapot, a problémák mindig kis, jól körülhatárolt darabokban jelentkeztek, nem egy nagy integrációs katasztrófaként a végén.
-- **A hálózati modell megértése (Docker-outside-of-Docker) kulcsfontosságú** - a legtöbb elakadás (registry port, webhook, proxy 502) valójában arra vezethető vissza, hogy melyik konténer melyik hálózati kontextusban „látja” a többit.
-- **Az idempotencia nem luxus, hanem alapkövetelmény** - ha egy provisioning script nem futtatható le biztonságosan többször, a reprodukálhatóság ígérete hamis marad.
+- **A „walking skeleton” szemlélet felgyorsítja a hibakeresést:** A réteges építkezés miatt a problémák jól körülhatároltan jelentkeztek, elkerülve a késői integrációs káoszt.
+- **A hálózati modell pontos megértése elengedhetetlen:** A legtöbb elakadás (registry port, webhook, proxy 502) abból fakadt, hogy melyik konténer milyen hálózati kontextusban működött a Docker-outside-of-Docker modell miatt.
+- **Az idempotencia alapkövetelmény:** Ha egy provisioning script nem futtatható le biztonságosan többször egymás után, akkor a reprodukálhatóság nem garantálható.
 
 ## Kód és dokumentáció {.section-title .my-4}
 

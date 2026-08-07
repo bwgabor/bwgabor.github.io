@@ -16,7 +16,7 @@
 
       {# Description #}
       {% if description %}
-        <p class="hero-sub mb-4">{{ description }}</p>
+        <p class="hero-sub mb-4">{{ description | safe }}</p>
       {% endif %}
 
       {# Tech stack #}

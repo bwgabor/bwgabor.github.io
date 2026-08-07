@@ -42,7 +42,7 @@ A rendszer öt konténerből áll, amelyeket a Vagrant VM egyetlen provisioning 
 Ez a szétválasztás modellezi, hogy a valóságban is külön él az infrastruktúra és az alkalmazás kódja - így a demo pipeline is valós forgatókönyvet tesztel, nem csak egy monolitikus repót.
 
 <!-- SCREENSHOT PLACEHOLDER: architektúra-ábra a konténerekről, hálózatról, portokról -->
-![PLACEHOLDER: architektúra-ábra](/assets/img/docker-cicd-demo/architecture-diagram.svg)
+![PLACEHOLDER: architektúra-ábra](/assets/img/docker-cicd-demo/architecture-diagram.svg){.img-thumbnail}
 
 
 ## Hogyan dolgoztam {.section-title .my-4}

@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented here.
 
+## [2.4.0] - 2026-08-20
+
+### Added
+- `gulpfile.js`: Gulp 5 build pipeline – `sass`, `js`, `watch`, `build`, `dev` tasks
+- `sass` task: `src/scss/main.scss` → `src/css/main.css` + `main.min.css` (autoprefixer, sourcemap, minification)
+- `js` task: `src/js/*.js` → minified `_site/js/` (gulp-terser, sourcemap)
+- `watch` task: browser-sync on `_site/`, 11ty `--watch` for passthrough + Nunjucks/MD rebuild
+- Dev dependencies: `gulp`, `gulp-sass`, `gulp-autoprefixer`, `gulp-clean-css`, `gulp-terser`, `gulp-sourcemaps`, `gulp-plumber`, `gulp-rename`, `gulp-if`, `browser-sync`, `del`
+
+### Changed
+- `npm run build`: now runs `npx gulp build` (sass + js + 11ty) instead of sass CLI + eleventy
+- `npm run dev`: now runs `npx gulp watch` (browser-sync + file watching) instead of eleventy --serve
+
+## [2.3.0] - 2026-08-12
+
+### Added
+- `src/projects/monitoring-demo.md`: project detail entry
+
+### Changed
+- `src/index.njk`: Static projects card
+
 ## [2.2.0] - 2026-07-21
 
 ### Added

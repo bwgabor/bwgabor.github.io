@@ -109,6 +109,9 @@ function watchTask(done) {
   // JS: minify directly to _site/js/, browser-sync reloads
   watch(paths.js.src, series(jsTask, reload));
 
+  // HTML: 11ty regenerates _site/**/*.html, browser-sync reloads
+  watch('_site/**/*.html', reload);
+
   done();
 }
 

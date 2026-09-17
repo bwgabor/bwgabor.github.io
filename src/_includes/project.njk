@@ -12,17 +12,17 @@
 
       {# Header #}
       <p class="section-label">Projekt részletei</p>
-      <h1 class="hero-title">{{ title }}</h1>
+      <h1 class="hero-title">{{ entry.long_title | default(entry.title) }}</h1>
 
-      {# Description #}
-      {% if description %}
-        <p class="hero-sub mb-4">{{ description | safe }}</p>
+      {# Lead #}
+      {% if entry.lead %}
+        <p class="hero-sub mb-4">{{ entry.lead | safe }}</p>
       {% endif %}
 
       {# Tech stack #}
-      {% if tech %}
+      {% if technologies %}
         <div class="tech-tags mb-4">
-          {% for item in tech %}
+          {% for item in technologies %}
             <span class="tech-tag">{{ item }}</span>
           {% endfor %}
         </div>
@@ -36,11 +36,31 @@
         </a>
       {% endif %}
 
+      {# Skills #}
+      {# {% if entry.skills %}
+        <div class="skills-grid mb-4">
+          {% for skill in entry.skills %}
+            <div class="skill-box">
+              <p class="skill-name">{{ skill.name }}</p>
+              {% if skill.level %}<span class="skill-level">{{ skill.level }}</span>{% endif %}
+              {% if skill.description %}<p class="skill-desc">{{ skill.description }}</p>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %} #}
+
       <hr class="section-divider">
 
-      {# Markdown body #}
-      <div class="about-body mt-4 col-8">
-        {{ content | safe }}
+      {# Content + TOC sidebar #}
+      <div class="row mt-4">
+        <div class="col-8 about-body">
+          {{ content | safe }}
+        </div>
+        <div class="col-4">
+          <nav class="toc-sidebar pt-2">
+            {{ content | toc | tocClasses | safe }}
+          </nav>
+        </div>
       </div>
 
     </div>

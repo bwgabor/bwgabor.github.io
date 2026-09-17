@@ -1,7 +1,20 @@
 ---
-title: Lokális Observability Stack Infrastructure as Code használatával
-description: "Egy reprodukálható monitoring környezet, amely Prometheus, Grafana, Loki és Grafana Alloy segítségével gyűjti és jeleníti meg az infrastruktúra- és alkalmazásmetrikákat, valamint a naplókat. A teljes, négy virtuális gépből álló stack egyetlen <code>vagrant</code> up paranccsal indul - kézi konfiguráció nélkül."
-short_description: "Egy AWS-alapú monitoring demo lokális, Infrastructure as Code alapú újraimplementációja. A projekt négy Ubuntu virtuális gépen fut, és automatikusan biztosítja a metrika- és naplógyűjtést, a Grafana dashboardokat, valamint a lemezhasználathoz kapcsolódó riasztási folyamatot"
+entry:
+  title: "Lokális Observability Stack IaC használatával"
+  long_title: "Reprodukálható lokális CI/CD környezet Vagrant és Docker alapon"
+  description: "Egy reprodukálható monitoring környezet, amely Prometheus, Grafana, Loki és Grafana Alloy segítségével gyűjti és jeleníti meg metrikákat és naplókat."
+  lead: "Egy reprodukálható monitoring környezet, amely Prometheus, Grafana, Loki és Grafana Alloy segítségével gyűjti és jeleníti meg az infrastruktúra- és alkalmazásmetrikákat, valamint a naplókat. A teljes, négy virtuális gépből álló stack egyetlen <code>vagrant</code> up paranccsal indul - kézi konfiguráció nélkül."
+  summary: "Egy AWS-alapú monitoring demo lokális, Infrastructure as Code alapú újraimplementációja. A projekt négy Ubuntu virtuális gépen fut, és automatikusan biztosítja a metrika- és naplógyűjtést, a Grafana dashboardokat, valamint a lemezhasználathoz kapcsolódó riasztási folyamatot"
+  # skills:
+  #   - name: Prometheus
+  #     level: középhaladó
+  #     description: Multi-stage build, Docker-outside-of-Docker modell, saját registry
+  #   - name: Grafana
+  #     level: alapszintű
+  #     description: Deklaratív pipeline, webhook integráció, Generic Webhook Trigger plugin
+  #   - name: Loki
+  #     level: alapszintű
+  #     description: Idempotens provisioning script, VM lifecycle kezelés
 draft: false
 date: 2026-08-11
 github: https://github.com/bwgabor/monitoring-demo

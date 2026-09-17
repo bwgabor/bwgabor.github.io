@@ -153,3 +153,8 @@
     padding: 3rem 1.25rem 2.5rem;
   }
 }
+
+.toc-sidebar {
+  position: sticky;
+  top: 82px; // 66px navbar + 16px légzés
+}

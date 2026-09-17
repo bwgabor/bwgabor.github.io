@@ -1,7 +1,24 @@
 ---
-title: Docker CI/CD Demo - Reprodukálható lokális CI/CD környezet Vagrant és Docker alapon
-description: "Ez a projekt egy teljes CI/CD pipeline saját infrastruktúrán – <code>vagrant up</code>-tól az automatikus deployig. Öt konténer (Gitea, Jenkins, Docker Registry, Nginx Proxy Manager, Portainer) alkotja a stacket; az egyszeri beállítás után minden git push automatikusan végigviszi a buildet a futó alkalmazásig"
-short_description: "Teljesen reprodukálható CI/CD demókörnyezet Vagrant és Docker alapon: 5 konténer, push-triggered Jenkins pipeline, walking skeleton szemlélettel felépítve."
+entry:
+  # For meta tags
+  title: "Docker CI/CD Demo"
+  description: "Reprodukálható CI/CD demókörnyezet Vagrant és Docker alapon: 5 konténer, push-triggered Jenkins pipeline, walking skeleton szemlélettel felépítve."
+  type: article
+  # For hero section
+  long_title: "Reprodukálható lokális CI/CD környezet Vagrant és Docker alapon"
+  lead: "Teljes CI/CD pipeline saját infrastruktúrán – vagrant up-tól az automatikus deployig. Öt konténer alkotja a stacket; minden git push automatikusan végigviszi a buildet a futó alkalmazásig."
+  # For project card
+  summary: "Teljesen reprodukálható CI/CD demókörnyezet Vagrant és Docker alapon: 5 konténer, push-triggered Jenkins pipeline, walking skeleton szemlélettel felépítve."
+  skills:
+    - name: Docker
+      level: középhaladó
+      description: Multi-stage build, Docker-outside-of-Docker modell, saját registry
+    - name: Jenkins
+      level: alapszintű
+      description: Deklaratív pipeline, webhook integráció, Generic Webhook Trigger plugin
+    - name: Vagrant
+      level: alapszintű
+      description: Idempotens provisioning script, VM lifecycle kezelés
 draft: false
 date: 2026-08-06
 github: https://github.com/bwgabor/docker-cicd-demo

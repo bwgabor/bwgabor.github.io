@@ -1,8 +1,5 @@
 @charset "UTF-8";
 /*!
- * rgthrhfghfghasdasd
- */
-/*!
  * Bootstrap  v5.3.8 (https://getbootstrap.com/)
  * Copyright 2011-2025 The Bootstrap Authors
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
@@ -12188,6 +12185,11 @@ body {
     padding: 3rem 1.25rem 2.5rem;
   }
 }
+.toc-sidebar {
+  position: sticky;
+  top: 82px;
+}
+
 .btn-primary-custom {
   background: var(--color-accent);
   color: var(--color-accent-light);

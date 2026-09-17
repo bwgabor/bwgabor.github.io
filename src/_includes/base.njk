@@ -2,38 +2,38 @@
 <html lang="hu" data-bs-theme="light">
 
 <head>
-  <title>{{ title }}</title>
+  <title>{% if entry.title %}{{ entry.title }} - {% elif title %}{{ title }} - {% endif %}{{ site.title }}</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="{{ description | default('Szibert Gábor IT rendszermérnök és DevOps portfóliója: Linux, automatizálás, CI/CD, Docker, monitoring, observability és dokumentációs projektek.') }}" />
-  <link rel="canonical" href="https://bwgabor.github.io/">
+  <meta name="description" content="{{ entry.description | default(description) | default(site.description) }}" />
+  <link rel="canonical" href="{{ page_url | default(base_url) }}">
 
   <meta name="google-site-verification" content="U5FadCEvyO8wjT_loMny51FcWQlAS7KLPt-C0CzivZU" />
 
   <!-- Open Graph / Social -->
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{{ entry.type | default(site.type) }}">
   <meta property="og:locale" content="hu_HU">
-  <meta property="og:site_name" content="Sziebert Gábor">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{% if entry.title %}{{ entry.title }} - {% elif title %}{{ title }} - {% endif %}{{ site.title }}">
+  <meta property="og:description" content="{{ entry.description | default(description) | default(site.description) }}">
   <meta property="og:url" content="{{ canonicalUrl }}">
-  <meta property="og:image" content="{{ ogImage }}">
-  <meta property="og:image" content="https://bwgabor.github.io/assets/img/og-image.png">
+  <meta property="og:image" content="{{ ogImage | default(site.image) }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Szibert Gábor - IT rendszermérnök és DevOps portfólió">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ title }}">
-  <meta name="twitter:description" content="{{ description }}">
-  <meta name="twitter:image" content="{{ ogImage }}">
+  <meta name="twitter:title" content="{% if entry.title %}{{ entry.title }} - {% elif title %}{{ title }} - {% endif %}{{ site.title }}">
+  <meta name="twitter:description" content="{{ entry.description | default(description) | default(site.description) }}">
+  <meta name="twitter:image" content="{{ ogImage | default(site.image) }}">
 
   <!-- Bootstrap CDN -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <!-- Styles -->
   {# <link rel="stylesheet" href="/css/bootstrap.min.css"> #}
   <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/prism-vsc-dark-plus.css">
 
   <script type="application/ld+json">
   {

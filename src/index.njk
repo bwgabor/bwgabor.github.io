@@ -1,10 +1,8 @@
 ---
-title: "Sziebert Gábor | IT rendszermérnök és DevOps portfólió"
-description: "Sziebert Gábor IT rendszermérnök és DevOps portfóliója: Linux, automatizálás, CI/CD, Docker, monitoring, observability és dokumentációs projektek."
+type: website
 lang: hu
 permalink: /
-canonicalUrl: "https://bwgabor.github.io/"
-ogImage: "https://bwgabor.github.io/assets/img/og-image.png"
+page_url: "https://bwgabor.github.io/"
 ---
 {% extends "base.njk" %}
 
@@ -52,8 +50,8 @@ ogImage: "https://bwgabor.github.io/assets/img/og-image.png"
           <a href="{{ project.url }}" class="project-card h-100">
             <!-- Icon could be made dynamic later via frontmatter -->
             <div class="project-icon"><i class="bi bi-{{ project.data.icon }}"></i></div>
-            <p class="project-name">{{ project.data.title }}</p>
-            <p class="project-desc">{{ project.data.short_description }}</p>
+            <p class="project-name">{{ project.data.entry.title | default(project.data.title) }}</p>
+            <p class="project-desc">{{ project.data.entry.summary | default(project.data.short_description) }}</p>
             {% if project.data.technologies %}
             <div class="tech-tags">
               {% for tech in project.data.technologies %}

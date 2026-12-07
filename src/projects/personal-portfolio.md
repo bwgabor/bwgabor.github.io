@@ -9,6 +9,16 @@ entry:
   lead: ""
   # For project card
   summary: "Egy Eleventy-alapú megoldás, amely egyetlen, könnyen karbantartható felületen fogja össze a korábban különálló projektjeimet."
+    # skills:
+    #   - name: Prometheus
+    #     level: középhaladó
+    #     description: Multi-stage build, Docker-outside-of-Docker modell, saját registry
+    #   - name: Grafana
+    #     level: alapszintű
+    #     description: Deklaratív pipeline, webhook integráció, Generic Webhook Trigger plugin
+    #   - name: Loki
+    #     level: alapszintű
+    #     description: Idempotens provisioning script, VM lifecycle kezelés
 date: 2026-07-01
 github: https://github.com/bwgabor/bwgabor.github.io
 technologies: [Eleventy, Nunjucks, GitHub Pages]

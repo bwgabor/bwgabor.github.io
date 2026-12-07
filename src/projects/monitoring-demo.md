@@ -1,10 +1,14 @@
 ---
 entry:
+  # For meta tags
   title: "Lokális Observability Stack IaC használatával"
-  long_title: "Reprodukálható lokális CI/CD környezet Vagrant és Docker alapon"
   description: "Egy reprodukálható monitoring környezet, amely Prometheus, Grafana, Loki és Grafana Alloy segítségével gyűjti és jeleníti meg metrikákat és naplókat."
+  type: article
+  # For hero section
+  long_title: "Lokális Observability Stack IaC használatával"
   lead: "Egy reprodukálható monitoring környezet, amely Prometheus, Grafana, Loki és Grafana Alloy segítségével gyűjti és jeleníti meg az infrastruktúra- és alkalmazásmetrikákat, valamint a naplókat. A teljes, négy virtuális gépből álló stack egyetlen <code>vagrant</code> up paranccsal indul - kézi konfiguráció nélkül."
-  summary: "Egy AWS-alapú monitoring demo lokális, Infrastructure as Code alapú újraimplementációja. A projekt négy Ubuntu virtuális gépen fut, és automatikusan biztosítja a metrika- és naplógyűjtést, a Grafana dashboardokat, valamint a lemezhasználathoz kapcsolódó riasztási folyamatot"
+  # For project card
+  summary: "A projekt négy Ubuntu virtuális gépen fut, és automatikusan biztosítja a metrika- és naplógyűjtést, a Grafana dashboardokat, valamint a lemezhasználathoz kapcsolódó riasztási folyamatot"
   # skills:
   #   - name: Prometheus
   #     level: középhaladó

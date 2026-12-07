@@ -1,8 +1,14 @@
 ---
-title: Szakmai portfólió
-subtitle: Markdown-vezérelt, Eleventy-alapú bemutató
-description: "Egy Eleventy-alapú megoldás, amely egyetlen, könnyen karbantartható felületen fogja össze a korábban különálló projektjeimet. A bemutató fókuszában a rendszerszintű gondolkodásom áll - a probléma felismerésétől a tervezési döntéseken át egészen a mérhető eredményekig."
-short_description: Egy Eleventy-alapú megoldás, amely egyetlen, könnyen karbantartható felületen fogja össze a korábban különálló projektjeimet.
+entry:
+  # For meta tags
+  title: Szakmai portfólió
+  description: "Egy Eleventy-alapú megoldás, amely egyetlen, könnyen karbantartható felületen fogja össze a korábban különálló projektjeimet. A bemutató fókuszában a rendszerszintű gondolkodásom áll - a probléma felismerésétől a tervezési döntéseken át egészen a mérhető eredményekig."
+  type: article
+  # For hero section
+  long_title: "Markdown-vezérelt, Eleventy-alapú bemutató"
+  lead: ""
+  # For project card
+  summary: "Egy Eleventy-alapú megoldás, amely egyetlen, könnyen karbantartható felületen fogja össze a korábban különálló projektjeimet."
 date: 2026-07-01
 github: https://github.com/bwgabor/bwgabor.github.io
 technologies: [Eleventy, Nunjucks, GitHub Pages]

@@ -52,16 +52,19 @@ page_url: "https://bwgabor.github.io/"
         <div class="col">
           <a href="{{ project.url }}" class="project-card h-100">
             <!-- Icon could be made dynamic later via frontmatter -->
-            <div class="project-icon"><i class="bi bi-{{ project.data.icon }}"></i></div>
+            <div class="project-image"><img src="/assets/img/{{ project.data.image }}.svg" alt="{{ project.data.title }}" class="img-fluid"></div>
+            <div class="project-content h-100">
             <p class="project-name">{{ project.data.entry.title | default(project.data.title) }}</p>
             <p class="project-desc">{{ project.data.entry.summary | default(project.data.short_description) }}</p>
-            {% if project.data.technologies %}
+            {# {% if project.data.technologies %}
             <div class="tech-tags">
               {% for tech in project.data.technologies %}
               <span class="tech-tag">{{ tech }}</span>
               {% endfor %}
             </div>
-            {% endif %}
+            {% endif %} #}
+            {# <span class="project-link">Projekt megnyitása <i class="bi bi-arrow-right"></i></span> #}
+            </div>
             <span class="project-link">Projekt megnyitása <i class="bi bi-arrow-right"></i></span>
           </a>
         </div>
@@ -70,16 +73,19 @@ page_url: "https://bwgabor.github.io/"
 
         <div class="col">
           <a href="https://github.com/bwgabor/agent-prompt-framework" target="_blank" rel="noopener noreferrer" class="project-card h-100">
-            <div class="project-icon"><i class="bi bi-terminal"></i></div>
+            <div class="project-image"><img src="/assets/img/image-prompt.svg" alt="Platform Prompt Framework"
+                class="img-fluid"></div>
+            <div class="project-content h-100">
             <p class="project-name">Platform Prompt Framework</p>
             <p class="project-desc">
               Markdown-alapú sémarendszer AI agent promptok strukturált felépítéséhez. Egységes YAML front matter konvenciókkal definiálja a komponenstípusokat: persona, mode, output-template, shared-block és skill.
             </p>
-            <div class="tech-tags">
+            {# <div class="tech-tags">
               <span class="tech-tag">Markdown</span>
               <span class="tech-tag">Prompt Engineering</span>
               <span class="tech-tag">AI Agents</span>
-            </div>
+            </div> #}
+          </div>
             <span class="project-link">GitHub repository <i class="bi bi-arrow-right"></i></span>
           </a>
         </div>

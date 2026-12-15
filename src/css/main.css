@@ -12235,8 +12235,8 @@ body {
 .project-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-card);
@@ -12251,6 +12251,10 @@ body {
   color: inherit;
 }
 
+.project-content {
+  padding: 1.25rem;
+}
+
 .project-icon {
   width: 40px;
   height: 40px;
@@ -12263,6 +12267,13 @@ body {
   font-size: 1.125rem;
   margin-bottom: 1.25rem;
   flex-shrink: 0;
+}
+
+.project-image {
+  background: var(--color-project-icon-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid #C8D7D8;
+  margin-bottom: 1.25rem;
 }
 
 .project-name {
@@ -12309,6 +12320,7 @@ body {
   gap: 0.3rem;
   margin-top: auto;
   transition: gap 180ms ease;
+  padding: 1.25rem;
 }
 
 .project-card:hover .project-link {

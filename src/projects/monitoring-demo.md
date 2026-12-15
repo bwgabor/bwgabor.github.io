@@ -24,6 +24,7 @@ date: 2026-08-11
 github: https://github.com/bwgabor/monitoring-demo
 technologies: [Vagrant, Prometheus, Grafana, Loki, Flask]
 icon: activity
+image: image-dashboard
 ---
 
 ## Projektáttekintés {.section-title .my-4}

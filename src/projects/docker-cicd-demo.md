@@ -24,6 +24,7 @@ date: 2026-08-06
 github: https://github.com/bwgabor/docker-cicd-demo
 technologies: [Vagrant, Docker, Jenkins, Gitea, NPM]
 icon: box-seam
+image: image-cicd
 ---
 
 |              |                                                                                                              |

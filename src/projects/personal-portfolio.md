@@ -23,6 +23,7 @@ date: 2026-07-01
 github: https://github.com/bwgabor/bwgabor.github.io
 technologies: [Eleventy, Nunjucks, GitHub Pages]
 icon: display
+image: image-portfolio
 ---
 
 ## A kiinduló helyzet {.section-title .my-4}

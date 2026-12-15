@@ -83,7 +83,7 @@
 .project-image {
   background: var(--color-project-icon-bg);
   border-radius: var(--radius-sm);
-  border: 1px solid #C8D7D8;
+  border: 1px solid var(--color-project-image-border);
   margin-bottom: 1.25rem;
 }
 
